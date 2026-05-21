@@ -12,6 +12,7 @@ def parse_ts(ts):
     return pd.to_datetime(ts, dayfirst=False).strftime("%Y-%m-%dT%H:%M:%S")
 
 df["timestamp"] = df["timestamp"].apply(parse_ts)
+df["duration_seconds"] = df["duration_seconds"].astype(int)
 
 os.makedirs("data/clean", exist_ok=True)
 df.to_csv("data/clean/events.csv", index=False)
